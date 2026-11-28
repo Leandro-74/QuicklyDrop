@@ -28,6 +28,12 @@ medidos.
 - BLE, fallback de hotspot e LAN, retomada, histórico, dispositivos confiáveis e
   interoperabilidade com Quick Share ficam fora desta versão.
 - URIs de conteúdo cujo tamanho não pode ser resolvido são rejeitadas.
+- O Wi-Fi Direct não funciona no LineageOS 23.2 para o Galaxy S21 (`o1s`). O HAL de Wi-Fi
+  do fornecedor expõe a interface Ethernet legada `p2p0` da Broadcom ao `wpa_supplicant`
+  AOSP, que só suporta interfaces cfg80211. O kernel customizado não é a causa: a ROM usa
+  o mesmo `dhd.ko` pré-compilado, e a falha acontece no espaço de usuário antes dos
+  handlers de Wi-Fi. Use uma ROM em que o Wi-Fi Direct funcione ou outro aparelho até que
+  a integração HAL/supplicant da ROM seja corrigida.
 
 ## Funcionalidades
 
@@ -193,6 +199,10 @@ Aparelhos de teste:
 | Motorola Edge 50 Ultra | 17 (SDK 37) | Wi-Fi Direct; sem serviço `wifi_aware`; UWB presente |
 | Samsung Galaxy S21 (SM-G991B) | 15 (SDK 35) | Wi-Fi Direct; Wi-Fi Aware disponível |
 
+O S21 usado nos testes atuais roda LineageOS 23.2 (Android 16), onde o Wi-Fi Direct está
+quebrado pela incompatibilidade entre o HAL do fornecedor e o supplicant AOSP descrita nas
+limitações conhecidas.
+
 ### Laboratório e diagnóstico
 
 O laboratório testa um caminho de conexão por vez: `LAN` (mDNS + TCP), `BLE` (BLE + GATT +
@@ -232,6 +242,13 @@ adb logcat -s QuicklyDropDiag:I
 - **Permissão de Wi-Fi negada**: permita dispositivos Wi-Fi por proximidade. No Android 10
   a 12, permita também a localização.
 - **Serviços de localização desligados**: ligue-os para o Wi-Fi Direct no Android 10 a 12.
+- **`Wi-Fi Direct is busy` no LineageOS o1s**: o HAL do fornecedor expõe o `p2p0` legado da
+  Broadcom ao `wpa_supplicant` AOSP, que só suporta interfaces cfg80211. O logcat mostra
+  `p2p0: Failed to initialize driver interface` e
+  `nl80211: Could not configure driver mode`. O kernel customizado não é a causa: a ROM usa
+  o mesmo `dhd.ko` pré-compilado, e a falha acontece no espaço de usuário antes dos
+  handlers de Wi-Fi. Use uma ROM em que o Wi-Fi Direct funcione ou outro aparelho até que
+  a integração HAL/supplicant da ROM seja corrigida.
 - **O emissor rejeita um arquivo**: o provedor não informou o tamanho. Copie o arquivo para
   o armazenamento local e compartilhe de novo.
 - **O receptor para**: mantenha o app armado. Receber em segundo plano com a tela apagada

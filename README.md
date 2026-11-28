@@ -29,6 +29,12 @@ complete send and receive flow built on the measured transports.
 - BLE, hotspot and LAN fallback, resume, history, trusted devices and Quick Share
   interoperability are out of this release.
 - Content URIs whose size cannot be resolved are rejected.
+- Wi-Fi Direct does not work on LineageOS 23.2 for the Galaxy S21 (`o1s`). The vendor Wi-Fi
+  HAL exposes the legacy Broadcom `p2p0` ethernet interface to the AOSP `wpa_supplicant`,
+  which only supports cfg80211 interfaces. The custom kernel is not the cause: the ROM
+  ships the same prebuilt `dhd.ko`, and the failure happens in userspace before the Wi-Fi
+  handlers run. Use a ROM where Wi-Fi Direct works or another device until the ROM's
+  HAL/supplicant integration is fixed.
 
 ## Features
 
@@ -193,6 +199,9 @@ Test devices:
 | Motorola Edge 50 Ultra | 17 (SDK 37) | Wi-Fi Direct; no `wifi_aware` service; UWB present |
 | Samsung Galaxy S21 (SM-G991B) | 15 (SDK 35) | Wi-Fi Direct; Wi-Fi Aware available |
 
+The S21 used for the current tests runs LineageOS 23.2 (Android 16), where Wi-Fi Direct is
+broken by the vendor HAL/AOSP supplicant mismatch described in Known limitations.
+
 ### Laboratory and diagnostics
 
 The lab tests one connection path at a time: `LAN` (mDNS + TCP), `BLE` (BLE + GATT +
@@ -232,6 +241,13 @@ adb logcat -s QuicklyDropDiag:I
 - **Wi-Fi permission denied**: allow nearby Wi-Fi devices. On Android 10 to 12, allow
   location permission.
 - **Location services are off**: turn them on for Wi-Fi Direct on Android 10 to 12.
+- **`Wi-Fi Direct is busy` on LineageOS o1s**: the ROM's vendor HAL exposes the legacy
+  Broadcom `p2p0` to the AOSP `wpa_supplicant`, which only supports cfg80211 interfaces.
+  Logcat shows `p2p0: Failed to initialize driver interface` and
+  `nl80211: Could not configure driver mode`. The custom kernel is not the cause: the ROM
+  ships the same prebuilt `dhd.ko`, and the failure happens in userspace before the Wi-Fi
+  handlers run. Use a ROM where Wi-Fi Direct works or another device until the ROM's
+  HAL/supplicant integration is fixed.
 - **The sender rejects a file**: the provider did not report the file size. Copy the file
   to local storage and share it again.
 - **The receiver stops**: keep the app armed. Background receive with the screen off is
