@@ -7,8 +7,8 @@ not keep append-only session logs.
 
 - Product alpha `0.1.0-alpha01` (tag `v0.1.0-alpha01`): `:app` product app
   plus `:core`, `:protocol`, `:lab` and `:diag`. The forward code state is
-  commit `30278b8` ("docs: document lineageos o1s wifi direct limitation");
-  changes after that commit in this session are documentation only.
+  commit `30278b8` ("docs: document lineageos o1s wifi direct limitation").
+  Documentation conformance commits `3166bf5` and `75ee463` are on `main`.
 - The product has not been validated on physical devices yet. See the
   known limitations in `README.md`.
 
@@ -19,13 +19,15 @@ not keep append-only session logs.
 | Windows (local) | `30278b8` | `.\gradlew.bat :protocol:test` | Passed (tasks up-to-date). |
 | Windows (local) | `30278b8` | `.\gradlew.bat :protocol:test :core:testDebugUnitTest :app:testDebugUnitTest :lab:testDebugUnitTest :diag:testDebugUnitTest` | Blocked: no Android SDK configured on this machine (no `ANDROID_HOME`, no `local.properties`); the build failed while determining the task graph, before any Android test ran. |
 | Ubuntu (GitHub Actions CI) | `30278b8` | CI run `46196637859`: `:protocol:test`, `:core` / `:app` / `:lab` / `:diag` unit tests, `assembleDebug` for `:app` / `:lab` / `:diag`, `:app:lintDebug` | Passed. |
+| Ubuntu (GitHub Actions CI) | `75ee463` | CI run `49320756089` on branch `docs/documentation-conformance` (same commit fast-forward merged into `main`): unit tests for all modules, `assembleDebug`, `:app:lintDebug` | Passed. |
 | Arch Linux | — | No record yet | Unverified. |
 
 ## Work in progress
 
-- Documentation conformance (this session): adding the project `AGENTS.md`,
-  `docs/INDEX.md` and this file, an Unreleased section in `CHANGELOG.md`,
-  and per-system build commands in `CONTRIBUTING.md`.
+- None. Documentation conformance was completed in the session that
+  created this file (project `AGENTS.md`, `docs/INDEX.md`, this status
+  file, the `CHANGELOG.md` Unreleased section, and per-system commands in
+  `CONTRIBUTING.md`).
 
 ## Next steps
 
