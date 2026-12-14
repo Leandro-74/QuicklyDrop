@@ -2,6 +2,21 @@
 
 All notable changes to QuicklyDrop are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- Throttle progress reporting and batch secure frames during transfers.
+- Document the LineageOS 23.2 Wi-Fi Direct limitation on the Galaxy S21 (`o1s`).
+
+### Fixed
+
+- Retry Wi-Fi Direct group creation while the interface is busy.
+- Serialize send state and report skipped files.
+- Report the preparing state for receivers and avoid re-arm races.
+- Expire pending media and sanitize stored file names.
+- Wipe Noise state and validate transfer inputs.
+
 ## 0.1.0-alpha01 — 2026-11-25
 
 ### Added
